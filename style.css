@@ -1,0 +1,404 @@
+/* ---------------------------------------------------- */
+/* 1. RESET DAN DASAR */
+/* ---------------------------------------------------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-color: #EE4D2D; /* Mirip Shopee */
+    --secondary-color: #00AA5B; /* Mirip Tokopedia */
+    --text-dark: #333;
+    --text-light: #fff;
+    --bg-light: #f5f5f5;
+    --border-color: #eee;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: var(--primary-color);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 15px;
+    display: flex;
+    gap: 20px;
+}
+
+.container-full {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* ---------------------------------------------------- */
+/* 2. HEADER DAN NAVIGASI */
+/* ---------------------------------------------------- */
+.top-bar {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    font-size: 0.85em;
+    padding: 8px 0;
+}
+
+.top-bar .container-full {
+    display: flex;
+    justify-content: space-between;
+}
+
+.user-links span:hover, .top-bar i:hover {
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.main-nav {
+    background-color: var(--text-light);
+    padding: 15px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 900;
+    color: var(--primary-color);
+}
+
+.search-box {
+    display: flex;
+    flex-grow: 1;
+    max-width: 600px;
+    border: 2px solid var(--primary-color);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px;
+    border: none;
+    font-size: 1em;
+    outline: none;
+}
+
+.search-box button {
+    padding: 10px 15px;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border: none;
+    cursor: pointer;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.85em;
+    color: var(--text-dark);
+}
+
+.nav-icon i {
+    font-size: 1.4em;
+    margin-bottom: 3px;
+}
+
+/* ---------------------------------------------------- */
+/* 3. SIDEBAR DAN MAIN CONTENT */
+/* ---------------------------------------------------- */
+.sidebar {
+    width: 250px;
+    background-color: var(--text-light);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+    align-self: flex-start;
+}
+
+.sidebar h3 {
+    margin-bottom: 15px;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.category-list {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.category-list li a {
+    display: block;
+    padding: 10px 0;
+    font-size: 1em;
+}
+
+.category-list i {
+    margin-right: 10px;
+    color: #777;
+}
+
+.sidebar-promo {
+    background-color: #fff8e1;
+    border: 1px dashed #ffb300;
+    padding: 15px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Carousel */
+.carousel-slider {
+    background-color: #c8e6c9; 
+    padding: 50px 20px;
+    border-radius: 8px;
+    text-align: center;
+    color: #00502e;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-slider h2 {
+    color: var(--primary-color);
+    margin-top: 10px;
+}
+
+/* Sorting Controls */
+.sorting-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: white;
+    padding: 15px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.sorting-controls span {
+    font-weight: bold;
+    color: #555;
+}
+
+#sort-select {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+    font-size: 1em;
+}
+
+#filter-btn {
+    padding: 8px 15px;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#filter-btn:hover {
+    background-color: #008f4c;
+}
+
+
+/* Section Title */
+.section-title {
+    font-size: 1.5em;
+    color: var(--text-dark);
+    border-left: 5px solid var(--secondary-color);
+    padding-left: 10px;
+    margin-top: 10px;
+}
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    /* 5 kolom di desktop */
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 15px;
+}
+
+/* ---------------------------------------------------- */
+/* 4. PRODUCT CARD */
+/* ---------------------------------------------------- */
+.product-card {
+    background-color: var(--text-light);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.product-info {
+    padding: 12px;
+}
+
+.product-info h4 {
+    font-size: 0.95em;
+    margin-bottom: 8px;
+    height: 2.8em; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.product-info .price {
+    font-size: 1.2em;
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.product-info .store {
+    font-size: 0.8em;
+    color: #777;
+    margin-top: 5px;
+}
+
+/* ---------------------------------------------------- */
+/* 5. FOOTER */
+/* ---------------------------------------------------- */
+.main-footer {
+    background-color: #333;
+    color: #ccc;
+    padding: 30px 0 10px 0;
+    margin-top: 30px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #444;
+}
+
+.footer-col h4 {
+    color: var(--text-light);
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col li {
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    cursor: pointer;
+}
+
+.footer-col li:hover {
+    color: var(--primary-color);
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 10px;
+    font-size: 0.8em;
+    color: #777;
+}
+
+/* ---------------------------------------------------- */
+/* 6. RESPONSIVE DESIGN DASAR */
+/* ---------------------------------------------------- */
+@media (max-width: 992px) {
+    .container {
+        flex-direction: column; 
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr); 
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+
+    .main-nav .nav-content {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .search-box {
+        order: 3; 
+        max-width: 100%;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+
+    .nav-actions {
+        order: 2;
+    }
+
+    .logo {
+        order: 1;
+        font-size: 1.5em;
+    }
+
+    .nav-icon {
+        font-size: 0.75em;
+    }
+    
+    .top-bar .container-full {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .top-bar span {
+        margin-bottom: 5px;
+    }
+}
